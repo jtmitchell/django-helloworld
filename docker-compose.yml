@@ -52,7 +52,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: production
+      target: development
       cache_from:
         - ghcr.io/jtmitchell/django-helloworld/helloworld-dev:latest
     command: ["python", "manage.py", "migrate", "--noinput"]
