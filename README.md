@@ -25,6 +25,17 @@ and parallel development on a single laptop.
 
 New developers are expected to handle installation of external tools for their own system.
 If they are working inside a cloud editor, the git and devcontainer tools will already be provided.
+- Install external tools
+  - `git`, `uv`, and `just`
+- Checkout the code
+- Install Python and dependancies
+  - `just install`
+- Create a `.env` file based on the sample
+  - `cp sample-env.txt .env`
+- Edit .env as required
+- Start the development server and view the site
+  - `just runserver`
+  - http://localhost:8000/
 
 ## External tools
 - [git](https://git-scm.com/)

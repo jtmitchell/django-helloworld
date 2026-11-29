@@ -3,8 +3,7 @@ name: devcontainer-image
 on:
   push:
     branches:
-      - 03_devcontainer
-      - 04_agents
+      - main
     paths:
       - .devcontainer/Dockerfile
       - .github/workflows/devcontainer-image.yml
@@ -27,6 +26,6 @@ jobs:
           context: .
           file: .devcontainer/Dockerfile
           push: true
-          tags: ghcr.io/${{ github.repository }}/devcontainer:tools
+          tags: ghcr.io/${{ github.repository }}/devcontainer:main
           cache-from: type=gha
           cache-to: type=gha,mode=max
