@@ -4,6 +4,9 @@
 .codex/
 .pi/
 
+# devcontainer customisation files
+Dockerfile.personal
+docker-compose.personal.yml
 .devcontainer/Dockerfile.personal
 .devcontainer/docker-compose.personal.yml
 
@@ -12,6 +15,8 @@ debug/
 
 # database dumps
 backups/
+
+staticfiles/
 
 # SBOM output
 sbom.cdx.json
@@ -167,6 +172,8 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.devcontainer/.env
+.devcontainer/tailscale.env
 
 # Spyder project settings
 .spyderproject

@@ -2,19 +2,29 @@
 
 A sample django website for a presentation on using containers with Python development.
 
+# Production Environment
+
+Assume that the project has now been deployed into a cloud environment, and is running with
+- A [Postgres](https://www.postgresql.org/) database
+- A redis compatible [valkey](https://valkey.io/) cache
+
+The project running as a container that we build somewhere else.
+
+As an example, if the project is running on an Azure managed-Kubernetes cluster, the developer may now be expected to use the following tools to manage the app
+- `az` cli to login to the Azure services
+- `kubectl` for interacting with the Kubernetes cluster
+
 # Branch Status
 
-At this point there is no real code in the project.
+The branch adds personalisation to the devcontainer, so developers can add their preferred LLM agents.
 
-We have an "empty" project, where we have run
-- `git init`
-- `uv init`
-- then added Django and some standard development packages, such as `ruff`, `ty`, and `pre-commit`
-- `uv run django-admin startproject src/`
-
+It also adds some automation commands to help with using [git worktrees](https://git-scm.com/docs/git-worktree)
+and parallel development on a single laptop.
 
 # Developer Onboarding
 
+New developers are expected to handle installation of external tools for their own system.
+If they are working inside a cloud editor, the git and devcontainer tools will already be provided.
 - Install external tools
   - `git`, `uv`, and `just`
 - Checkout the code
@@ -29,14 +39,19 @@ We have an "empty" project, where we have run
 
 ## External tools
 - [git](https://git-scm.com/)
+- [devcontainer](https://containers.dev/)
+- Their preferred code editor
+- [Docker](https://www.docker.com/) or [podman](https://podman.io/) to build and run containers
+
+## Tools inside the devcontainer
 - [uv](https://docs.astral.sh/uv/)
 - [just](https://github.com/casey/just)
-- Their preferred code editor, such as
-  - [vscode](https://code.visualstudio.com/)
-  - [pycharm](https://www.jetbrains.com/pycharm/)
-  - [zed](https://zed.dev/)
-  - [neovim](https://neovim.io/)
-  - [helix](https://helix-editor.com/)
+- Developer's preferred LLM agent harness
+- postgres
+- valkey
+- [az](https://learn.microsoft.com/en-us/cli/azure/?view=azure-cli-latest)
+- [kubectl](https://kubernetes.io/docs/reference/kubectl/)
+
 
 ## Python managed dependancies
 
@@ -47,3 +62,8 @@ These are the major project dependancies, managed by `uv`.
 - [pytest](https://docs.pytest.org/en/stable/)
 - [ruff](https://docs.astral.sh/ruff/)
 - [ty](https://docs.astral.sh/ty/)
+- [granian](https://pypi.org/project/granian/2.2.1/)
+- [redis](https://pypi.org/project/redis/)
+- [psycopg2](https://pypi.org/project/psycopg2/)
+- [whitenoise](https://pypi.org/project/whitenoise/)
+- [tzdata](https://pypi.org/project/tzdata/)

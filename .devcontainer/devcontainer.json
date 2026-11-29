@@ -1,13 +1,18 @@
 {
   "name": "Hello World app",
-  "initializeCommand": "test -f .env || cp sample-env.txt .env",
+  "initializeCommand": ["bash", ".devcontainer/initialize.sh"],
   "dockerComposeFile": [
-    "docker-compose.yml"
+    "docker-compose.yml",
+    "docker-compose.personal.yml"
   ],
   "workspaceFolder": "/workspace",
   "service": "devcontainer",
   "remoteUser": "vscode",
-  "forwardPorts": [8000, "mailpit:8025", 5678],
+  "forwardPorts": [
+    8000,
+    "mailpit:8025",
+    5678
+  ],
   "portsAttributes": {
     "8000": {
       "label": "Django Dev Server",

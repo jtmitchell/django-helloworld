@@ -32,10 +32,19 @@ services:
 
   devcontainer:
     image: ghcr.io/jtmitchell/django-helloworld/devcontainer:main
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+      cache_from:
+        - ghcr.io/jtmitchell/django-helloworld/devcontainer:tools
     init: true
     volumes:
-      - ..:/workspace:cached
+      - "${WORKTREE_DIR:?run the initializeCommand}:/workspace"
+      - "${WORKTREE_DIR}:${WORKTREE_DIR}"
+      - "${GIT_COMMON_DIR}:${GIT_COMMON_DIR}"
       - venv:/workspace/.venv
+      - uv-cache:/home/vscode/.cache/uv
+      - precommit-cache:/home/vscode/.cache/pre-commit
     depends_on:
       postgres:
         condition: service_healthy # waits for pg_isready to pass
@@ -44,9 +53,16 @@ services:
       mailpit:
         condition: service_started
     command: sleep infinity
+    ports:
+      - "${DEVSERVER_PORT:?run the initializeCommand}:${DEVSERVER_PORT}"
+    environment:
+      DEVSERVER_PORT: ${DEVSERVER_PORT}
+      INSTANCE_NAME: ${INSTANCE_NAME}
     env_file:
       - "../.env"
 
 volumes:
   venv:
   pgdata:
+  uv-cache:
+  precommit-cache:
