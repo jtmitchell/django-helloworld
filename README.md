@@ -46,6 +46,9 @@ It supports
   - `docker compose up`
   - http://localhost:8000/
 
+Once you have an environment ready and can run some code, don't forget to create a database - the only environment that does this automatically is `docker compose`.
+- `just migrate`
+
 ## External tools
 - [git](https://git-scm.com/)
 - [devcontainer](https://containers.dev/)
