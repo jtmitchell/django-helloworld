@@ -17,9 +17,12 @@ repos:
   rev: "v6.0.0"
   hooks:
   - id: trailing-whitespace
+    exclude: (^|/)\.?devcontainer-lock\.json$
   - id: end-of-file-fixer
+    exclude: (^|/)\.?devcontainer-lock\.json$
   - id: requirements-txt-fixer
   - id: mixed-line-ending
+    exclude: (^|/)\.?devcontainer-lock\.json$
   - id: check-ast
   - id: check-yaml
     args: ["--unsafe"]
