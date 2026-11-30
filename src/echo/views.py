@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 @count_page_view
-@cache_page(60 * 5)
+@cache_page(10 * 2)
 def home(request: HttpRequest) -> HttpResponse:
     """Print hello world."""
     return render(request, "echo/home.html", {})
