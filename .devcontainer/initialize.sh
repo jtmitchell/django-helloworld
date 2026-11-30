@@ -37,13 +37,20 @@ sed -i '/^WORKTREE_DIR=/d;/^GIT_COMMON_DIR=/d' "$env_file"
 } >> "$env_file"
 
 
-# Check for and setup Tailscale config with Caddy
-key_file="${XDG_CONFIG_HOME:-$HOME/.config}/devcontainer/tailscale.env"
+# Locate the optional personal Tailscale key. HOME may be unset (for example
+# in Codespaces), so never dereference it directly under 'set -u'.
+config_home="${XDG_CONFIG_HOME:-${HOME:+$HOME/.config}}"
+key_file=""
+if [ -n "$config_home" ]; then
+  key_file="$config_home/devcontainer/tailscale.env"
+fi
+
 # --- Opt-in: Tailscale + Caddy -------------------------------------------
-if [ ! -f "$key_file" ] || [ "${DEVCONTAINER_TAILSCALE:-}" = "0" ]; then
+if [ -z "$key_file" ] || [ ! -f "$key_file" ] || [ "${DEVCONTAINER_TAILSCALE:-}" = "0" ]; then
   echo "Tailscale not configured, using the plain stack."
   exit 0
 fi
+
 
 # From here on the developer has opted in, so missing pieces are real errors.
 suffix="${TS_TAILNET_SUFFIX:-}"
