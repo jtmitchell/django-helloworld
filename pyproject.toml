@@ -10,7 +10,7 @@ requires-python = ">=3.14"
 dependencies = [
     "django>=6.1.2",
     "django-environ>=0.14.0",
-    "granian[pname,reload,uvloop]>=2.8.7",
+    "granian[pname,reload,uvloop]>=2.8.9",
     "psycopg2-binary>=2.9.13",
     "python-dotenv>=1.2.4",
     "redis>=8.1.0",
